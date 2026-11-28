@@ -66,6 +66,9 @@ Glosslume answers exactly that question, in place, without leaving the page:
 **macOS, easiest:** double-click `Glosslume.command`. It opens Terminal, creates a virtual environment and installs the app on the first run
 (needs Python 3.11+ and internet once), starts the server and opens the page. Close the Terminal window to stop it.
 
+**Windows:** double-click `Glosslume.cmd` (needs Python 3.11+ and internet once). Press Ctrl+C in its window to stop, so the local model shuts down too.
+This launcher is new and has not been run on a real Windows machine yet.
+
 **Any system:**
 
 ```bash
@@ -123,7 +126,7 @@ Glosslume is early (0.1). The reading and lookup loop works and is covered by 60
 
 - The cloud vendor endpoints are tested against fake servers only, not yet against the real vendor APIs.
 - Explanation quality of each catalog model on real papers has not been systematically evaluated. An evaluation set is on the roadmap.
-- Windows and Linux paths are written and unit-tested but have not been run on real machines. **Reports are very welcome.**
+- One community member reports that installation and the main features work on Windows 11, CPU only and slowly (about 20–35 s per word on a Ryzen 5 4500U, [details](https://github.com/Yiteng-CHEN/Glosslume/issues/1)); the maintainer has not reproduced it. Linux has not been run on a real machine. **Reports are very welcome.**
 - In the original PDF layout a sentence is read in full only within one page; words you already looked up are not highlighted there yet; scanned PDFs (no text layer) cannot be read.
 
 ## Roadmap
@@ -170,10 +173,10 @@ If Glosslume is useful to you, a ⭐ on the repository helps other language lear
 - **小而易改**：核心只用 Python 标准库，前端是纯 HTML/JS、无需构建，测试不需要模型和网络。
 
 ### 快速开始
-macOS 直接双击 `Glosslume.command`（第一次需要 Python 3.11+ 和网络）；其他系统见上面的 [Quick start](#quick-start)。然后在“设置 → 本地模型”点“下载”即可。
+macOS 直接双击 `Glosslume.command`，Windows 双击 `Glosslume.cmd`（新增，尚未在 Windows 真机上跑过；第一次需要 Python 3.11+ 和网络）；其他系统见上面的 [Quick start](#quick-start)。然后在“设置 → 本地模型”点“下载”即可。
 
 ### 现状
-项目处于早期（0.1）。主流程可用并有自动化测试；云端接口尚未用真实服务商 API 验证，各模型在真实论文上的解释质量还没系统评测，Windows / Linux 还没在真机上跑过，欢迎反馈。后续计划见 [Roadmap](#roadmap)。
+项目处于早期（0.1）。主流程可用并有自动化测试；云端接口尚未用真实服务商 API 验证，各模型在真实论文上的解释质量还没系统评测；有社区用户反馈 Windows 11 上主要功能可用（纯 CPU，速度较慢，维护者尚未复现），Linux 还没在真机上跑过，欢迎反馈。后续计划见 [Roadmap](#roadmap)。
 
 ## License
 

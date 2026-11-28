@@ -51,6 +51,7 @@ tools/refresh_catalog.py  regenerate localmodel/catalog.json from Hugging Face /
   web/                index.html, css/app.css, js/app.js, js/pdfview.js (pdf.js viewer + text-layer lookup),
                       vendor/pdfjs/ (pdfjs-dist 5.6.205, Apache-2.0, copied unmodified; see VERSION.txt)
 Glosslume.command     macOS double-click launcher: finds Python ≥3.11, builds ./.venv, installs, runs `glosslume serve --open`
+Glosslume.cmd         the same for Windows (ASCII, CRLF; not yet run on real Windows)
 tests/                test_text.py, test_e2e.py (real server vs fake model servers), test_localmodel.py (download, archives, manager)
 ```
 Run tests: `pip install -e '.[dev,pdf]' && pytest` (60 tests, no model or network needed; the PDF tests skip without pypdf).
