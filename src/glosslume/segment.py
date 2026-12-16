@@ -14,6 +14,7 @@ _FURNITURE = re.compile(
     r"https?://\S+|www\.\S+|\b(?:doi:\s*)?10\.\d{4,9}/\S+|\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
     r"|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|edu|gov|io|ac\.\w\w)(?:/\S*)?|©[^.\n]{0,60}?\b(?:19|20)\d\d"
     r"|\b(?:Abstract|Keywords?)\b:?(?=\s+[A-Z])", re.I)
+_NUMBERING = re.compile(r"(?:^|\n)[ \t]*(?:\d{1,2}(?:\.\d{1,2})*|[IVX]{2,4})$")      # the "1." of "1. Introduction"
 MAX_LEN = 500                                                    # a "sentence" longer than this is page furniture or a missing full stop
 
 
@@ -31,6 +32,8 @@ def sentence_spans(text: str) -> list[tuple[int, int]]:
                 w = tok.group(1).lower().rstrip(".") if tok else ""
                 if w in _ABBR or (len(w) == 1 and w.isalpha()):
                     continue
+                if _NUMBERING.search(text[start:m.start()]):
+                    continue
             new_start = m.end()
         else:
             end = new_start = m.end(3)
@@ -39,6 +42,7 @@ def sentence_spans(text: str) -> list[tuple[int, int]]:
         start = new_start
     if text[start:].strip():
         spans.append((start, len(text)))
+    spans = [x for sp in spans for x in _split_lines(text, *sp)]   # a newline is a real break (heading, paragraph end)
     spans = [x for sp in spans for x in _split_furniture(text, *sp)]
     out = []
     for s, e in spans:                                            # trim whitespace
@@ -49,6 +53,11 @@ def sentence_spans(text: str) -> list[tuple[int, int]]:
         if e > s:
             out.append((s, e))
     return out
+
+
+def _split_lines(text: str, s: int, e: int) -> list[tuple[int, int]]:
+    cuts = [s, *(i + 1 for i in range(s, e) if text[i] == "\n"), e]
+    return list(zip(cuts, cuts[1:]))
 
 
 def _split_furniture(text: str, s: int, e: int) -> list[tuple[int, int]]:

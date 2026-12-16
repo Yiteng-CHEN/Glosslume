@@ -94,11 +94,15 @@ class Store:
             self.db.commit()
 
     # ------------------------------------------------------------ vocabulary
-    def add_vocab(self, word: str, lemma: str, sense: str, sentence: str, doc_id: str, kind: str, clicked: str = "") -> dict:
+    def add_vocab(self, word: str, lemma: str, sense: str, sentence: str, doc_id: str, kind: str, clicked: str = "",
+                  replace: bool = False) -> dict:
         lemma = (lemma or word).strip()
         with self.lock:
             self.db.execute("INSERT OR IGNORE INTO vocab(word,clicked,lemma,sense,sentence,doc_id,kind,created) VALUES(?,?,?,?,?,?,?,?)",
                             (word, clicked or word, lemma, sense, sentence, doc_id, kind, time.time()))
+            # a refresh, or a new answer over a stored raw reply, updates the meaning of the existing entry
+            self.db.execute("UPDATE vocab SET sense=?, kind=? WHERE lemma=? AND sentence=? AND (? OR ltrim(sense) LIKE '{%' OR ltrim(sense) LIKE '```%')",
+                            (sense, kind, lemma, sentence, replace))
             self.db.commit()
             r = self.db.execute("SELECT * FROM vocab WHERE lemma=? AND sentence=?", (lemma, sentence)).fetchone()
         return dict(r)

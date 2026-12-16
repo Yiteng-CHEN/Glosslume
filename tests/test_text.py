@@ -141,3 +141,58 @@ def test_page_furniture_is_not_part_of_a_sentence():
     got = [t[s:e] for s, e in sentence_spans(t)]
     assert "This article analyzes legitimacy (2020–2023)." in got
     assert not any("http" in g or "sagepub" in g for g in got if "analyzes" in g)
+
+
+BROKEN = ('{"span": "Although", "lemma": "although", "pos": "连词", "sense": "尽管", "why": "此处表示让步关系，连接前后两个分句，'
+          '"other_senses": ["虽然", "纵然"], "kind": "academic"}')     # verbatim shape from GitHub issue 1
+
+
+def test_a_lost_closing_quote_is_repaired():
+    d = parse.parse_word(BROKEN, "Although")
+    assert d["sense"] == "尽管" and d["other_senses"] == ["虽然", "纵然"] and d["kind"] == "academic"
+
+
+def test_broken_reply_is_never_shown_cached_or_saved(tmp_path):
+    from types import SimpleNamespace as NS
+    from glosslume.gloss.service import Glosser, LookupError_
+    from glosslume.store import Store
+
+    reply = {"text": '{"sense": "尽管", "why": }'}
+    provider = NS(id="x", name="x", local=True, model="m")
+    router = NS(complete=lambda *a, **k: NS(text=reply["text"], provider=provider, fell_back=False))
+    store = Store(tmp_path / "t.db")
+    did = store.add_doc("t", "s", "en", ["Although it rains, we go."], ["en"])
+    g = Glosser(store, router)
+    with pytest.raises(LookupError_):
+        g.word(did, 0, 0, 8, "zh")
+    assert store.list_vocab() == []
+    reply["text"] = '{"lemma": "although", "sense": "尽管"}'
+    assert g.word(did, 0, 0, 8, "zh")["cached"] is False
+    reply["text"] = '{"lemma": "although", "sense": "虽然"}'
+    g.word(did, 0, 0, 8, "zh", refresh=True)
+    assert [v["sense"] for v in store.list_vocab()] == ["虽然"]
+
+
+def test_newlines_end_sentences_and_numbering_does_not():
+    t = "Why Meaning Is Hard to Measure\nAbstract. Models improved.\n1. Introduction. In this paper we test it."
+    assert [t[s:e] for s, e in segment.sentence_spans(t)] == [
+        "Why Meaning Is Hard to Measure", "Abstract.", "Models improved.", "1. Introduction.", "In this paper we test it."]
+
+
+def test_layout_line_breaks():
+    import json
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+    js = Path(__file__).parents[1] / "src/glosslume/web/js/linebreaks.js"
+    line = lambda text, top, right=654, height=16: {"text": text, "left": 0, "right": right, "top": top, "height": height}
+    lines = [line("Why Meaning Is Hard to Measure", 0, right=233), line("Abstract. Although models have", 37),
+             line("improved a lot, the extent to", 60, right=600), line("Which they understand is open and", 83),
+             line("contested among researchers.", 106, right=300), line("A new paragraph starts here.", 143)]
+    code = (f"import({json.dumps(js.as_uri())}).then(m => "
+            f"console.log(JSON.stringify([...m.hardBreaks({json.dumps(lines)})])))")
+    out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == [0, 4]        # after the title and the paragraph end, never at a plain wrap

@@ -9,7 +9,7 @@ from ..providers.router import Router
 from ..segment import sentence_at, sentence_spans, u16_to_cp
 from ..store import Store
 from . import prompts
-from .parse import ParseError, parse_word, split_sections
+from .parse import ParseError, looks_broken, parse_word, plain_answer, split_sections
 
 
 MAX_CTX = 12_000
@@ -66,11 +66,14 @@ class Glosser:
         word = text[s:e]
         key = hashlib.sha1(json.dumps([word.lower(), sentence, src, target]).encode()).hexdigest()
         cached = None if refresh else self.store.cache_get(key)
+        if cached and looks_broken(cached.get("sense", "")):
+            cached = None
         if cached:
             result = cached | {"cached": True}
         else:
             msgs = prompts.word_messages(word, sentence, prev, doc["title"], src, target)
             routed = self.router.complete("word", msgs, local_only=doc["local_only"], max_tokens=350, temperature=0.1)
+            readable = True
             try:
                 data = parse_word(routed.text, word)
             except ParseError:                               # one retry, with a firmer reminder
@@ -80,12 +83,17 @@ class Glosser:
                 try:
                     data = parse_word(routed.text, word)
                 except ParseError:
-                    data = {"span": word, "lemma": word, "pos": "", "sense": routed.text.strip()[:200] or "?",
+                    answer = plain_answer(routed.text)
+                    if not answer:                           # never show, cache or save a broken reply
+                        raise LookupError_("模型这次的回答格式有误，请点“重试”，或换一个模型。")
+                    readable = False                         # shown once, not cached, so the next click asks again
+                    data = {"span": word, "lemma": word, "pos": "", "sense": answer,
                             "why": "", "other_senses": [], "kind": "common"}
             result = data | {"provider": _provider_info(routed.provider), "fell_back": routed.fell_back, "cached": False}
-            self.store.cache_put(key, {k: v for k, v in result.items() if k not in ("cached", "fell_back")})
+            if readable:
+                self.store.cache_put(key, {k: v for k, v in result.items() if k not in ("cached", "fell_back")})
         result.update({"word": word, "sentence": sentence, "src": src})
-        row = self.store.add_vocab(result["span"], result["lemma"], result["sense"], sentence, doc_id, result["kind"], clicked=word)
+        row = self.store.add_vocab(result["span"], result["lemma"], result["sense"], sentence, doc_id, result["kind"], clicked=word, replace=refresh)
         result["vocab"] = {"id": row["id"], "status": row["status"]}
         return result
 

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-06T09:37:01Z",
-  "updated_at": "2026-11-28T06:01:15Z",
+  "updated_at": "2026-12-16T06:08:58Z",
   "files": {
     ".gitattributes": {
       "role": "index",
@@ -53,9 +53,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "23f76f3926c3e85ccf6ce309575a5e9c2db958680e027358aee48576362dbd74",
-      "size": 19211,
-      "normalized_sha256": "23f76f3926c3e85ccf6ce309575a5e9c2db958680e027358aee48576362dbd74"
+      "sha256": "6607c787ed2fd64d912256efadc90f1f01bdbb61583d5e80597db7748b76d9d0",
+      "size": 19764,
+      "normalized_sha256": "6607c787ed2fd64d912256efadc90f1f01bdbb61583d5e80597db7748b76d9d0"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -106,9 +106,9 @@
     },
     "src/glosslume/gloss/parse.py": {
       "role": "index",
-      "sha256": "8a0b9d5a1bcb73675d49b0c9701a6d5581d253db20027e6c198d0b6053767b49",
-      "size": 2552,
-      "normalized_sha256": "8a0b9d5a1bcb73675d49b0c9701a6d5581d253db20027e6c198d0b6053767b49"
+      "sha256": "4b83d80fba69e3662b68ef05f69a471ac6af2829170611fce9638f16c508f31e",
+      "size": 3554,
+      "normalized_sha256": "4b83d80fba69e3662b68ef05f69a471ac6af2829170611fce9638f16c508f31e"
     },
     "src/glosslume/gloss/prompts.py": {
       "role": "index",
@@ -118,9 +118,9 @@
     },
     "src/glosslume/gloss/service.py": {
       "role": "index",
-      "sha256": "ddec348f4ecd4f2ca8594041bff045df67fc4617fbd5e162bee5fa6436b2b750",
-      "size": 5272,
-      "normalized_sha256": "ddec348f4ecd4f2ca8594041bff045df67fc4617fbd5e162bee5fa6436b2b750"
+      "sha256": "af9518d5ee68fb60eb11de40f6eacd4bd161c455cd7535c14925c84c8d35f2bc",
+      "size": 5835,
+      "normalized_sha256": "af9518d5ee68fb60eb11de40f6eacd4bd161c455cd7535c14925c84c8d35f2bc"
     },
     "src/glosslume/importers.py": {
       "role": "index",
@@ -207,9 +207,9 @@
     },
     "src/glosslume/segment.py": {
       "role": "index",
-      "sha256": "61d13a584ee8745e28e086bbdd72615c0801b29ab74df9cb99cfe2b11da3b84f",
-      "size": 3880,
-      "normalized_sha256": "61d13a584ee8745e28e086bbdd72615c0801b29ab74df9cb99cfe2b11da3b84f"
+      "sha256": "bfed40ce8240507df802666bfe4b331e33199f288d1e8dd07f93e4fff0c27c3a",
+      "size": 4384,
+      "normalized_sha256": "bfed40ce8240507df802666bfe4b331e33199f288d1e8dd07f93e4fff0c27c3a"
     },
     "src/glosslume/server/__init__.py": {
       "role": "index",
@@ -224,9 +224,9 @@
     },
     "src/glosslume/store.py": {
       "role": "index",
-      "sha256": "e5c0a9146b1f8a8d37bdd70e62a51ff345f05d1fdd40bcc7e8722d9499ce574e",
-      "size": 6206,
-      "normalized_sha256": "e5c0a9146b1f8a8d37bdd70e62a51ff345f05d1fdd40bcc7e8722d9499ce574e"
+      "sha256": "b3adaba4ea77c74bf62af3c376bf44000e37b1f00299efd47b4fc86f76c8242f",
+      "size": 6579,
+      "normalized_sha256": "b3adaba4ea77c74bf62af3c376bf44000e37b1f00299efd47b4fc86f76c8242f"
     },
     "src/glosslume/web/css/app.css": {
       "role": "index",
@@ -246,11 +246,17 @@
       "size": 49440,
       "normalized_sha256": "bd6b99dc791f9148e6b2aa8c9d00420b1d48d9766ac27cae93de5642ce1d7362"
     },
+    "src/glosslume/web/js/linebreaks.js": {
+      "role": "index",
+      "sha256": "c010043669cf1aa7d4a09eb421206f3cd488cad2e86a28c25c800c9bb227ac77",
+      "size": 1899,
+      "normalized_sha256": "c010043669cf1aa7d4a09eb421206f3cd488cad2e86a28c25c800c9bb227ac77"
+    },
     "src/glosslume/web/js/pdfview.js": {
       "role": "index",
-      "sha256": "0384f656c41159a89aacb15c9aa85f071b4f5cd9eb67cc6cd382bb2eaf80b7f8",
-      "size": 8617,
-      "normalized_sha256": "0384f656c41159a89aacb15c9aa85f071b4f5cd9eb67cc6cd382bb2eaf80b7f8"
+      "sha256": "1933fd6b1bef0d4b2c0067d2824d412ae6b4e26fb368a50b623fda50381b9e29",
+      "size": 12410,
+      "normalized_sha256": "1933fd6b1bef0d4b2c0067d2824d412ae6b4e26fb368a50b623fda50381b9e29"
     },
     "src/glosslume/web/vendor/pdfjs/LICENSE": {
       "role": "observe",
@@ -1278,9 +1284,9 @@
     },
     "tests/test_text.py": {
       "role": "observe",
-      "sha256": "f496d62bf18e839092db24f4bc0deaf88425aae865c4d83e144d65f03a143a8d",
-      "size": 7022,
-      "normalized_sha256": "f496d62bf18e839092db24f4bc0deaf88425aae865c4d83e144d65f03a143a8d"
+      "sha256": "5b3ac9b0fb03b1784b675bbfcb5834ac23517e293e746353005fe6ef95926323",
+      "size": 9899,
+      "normalized_sha256": "5b3ac9b0fb03b1784b675bbfcb5834ac23517e293e746353005fe6ef95926323"
     },
     "tools/refresh_catalog.py": {
       "role": "index",
